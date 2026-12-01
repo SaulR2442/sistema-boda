@@ -8,8 +8,9 @@
  * los seeders del sistema; el orden importa porque las bodas necesitan que
  * primero existan sus usuarios duenios.
  *
- * Por ahora solo se invoca UserSeeder. En la fase de bodas se agregara
- * BodaSeeder justo despues, manteniendo esa dependencia.
+ * El orden es obligatorio: primero UserSeeder (cuentas) y despues BodaSeeder,
+ * porque cada boda necesita un user_id valido. Si se invirtiera, las bodas no
+ * encontrarian duenio y el seeder fallaria.
  */
 
 namespace Database\Seeders;
@@ -26,6 +27,8 @@ class DatabaseSeeder extends Seeder
         $this->call([
             // Primero las cuentas: las bodas dependen de un user_id valido.
             UserSeeder::class,
+            // Despues las bodas de los usuarios normales.
+            BodaSeeder::class,
         ]);
     }
 }

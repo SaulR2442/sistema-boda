@@ -1,13 +1,28 @@
 <?php
 
+/**
+ * Proveedor de servicios de la aplicacion.
+ *
+ * Laravel 11/12 ya no trae AuthServiceProvider por defecto; los Gates y el
+ * mapeo explicito de Policies se registran aqui. Aunque Laravel descubre
+ * BodaPolicy por convencion de nombres, se declara de forma explicita para
+ * que la relacion modelo-policy quede visible y no dependa de magia.
+ *
+ * En la fase de administracion de usuarios se agregara el Gate
+ * "manage-users", que restringe ese panel al rol admin.
+ */
+
 namespace App\Providers;
 
+use App\Models\Boda;
+use App\Policies\BodaPolicy;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
 {
     /**
-     * Register any application services.
+     * Registra servicios de la aplicacion.
      */
     public function register(): void
     {
@@ -15,10 +30,12 @@ class AppServiceProvider extends ServiceProvider
     }
 
     /**
-     * Bootstrap any application services.
+     * Configura Policies y Gates al arrancar la aplicacion.
      */
     public function boot(): void
     {
-        //
+        // Une el modelo Boda con su Policy. A partir de aqui $user->can()
+        // funciona igual en rutas, controladores y vistas Blade.
+        Gate::policy(Boda::class, BodaPolicy::class);
     }
 }
