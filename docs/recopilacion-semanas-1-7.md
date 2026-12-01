@@ -441,7 +441,7 @@ Vistas Blade + Tailwind (layouts/app, bodas/*, admin/users/*)
 | Editar cualquier boda | Si | No |
 | Editar su propia boda | Si | Si |
 | Eliminar boda | Si | No |
-| Acceder a `/admin/usuarios` | Si | No |
+| Acceder a `/admin/users` | Si | No |
 | Crear/editar/eliminar usuarios | Si | No |
 | Editar su perfil y contrasena | Si | Si |
 
@@ -461,11 +461,11 @@ Vistas Blade + Tailwind (layouts/app, bodas/*, admin/users/*)
 | GET | `/bodas/{boda}/edit` | `bodas.edit` | Admin o duenio |
 | PUT | `/bodas/{boda}` | `bodas.update` | Admin o duenio |
 | DELETE | `/bodas/{boda}` | `bodas.destroy` | Admin |
-| GET | `/admin/usuarios` | `admin.users.index` | Admin |
-| POST | `/admin/usuarios` | `admin.users.store` | Admin |
-| GET | `/admin/usuarios/{user}/edit` | `admin.users.edit` | Admin |
-| PUT | `/admin/usuarios/{user}` | `admin.users.update` | Admin |
-| DELETE | `/admin/usuarios/{user}` | `admin.users.destroy` | Admin |
+| GET | `/admin/users` | `admin.users.index` | Admin |
+| POST | `/admin/users` | `admin.users.store` | Admin |
+| GET | `/admin/users/{user}/edit` | `admin.users.edit` | Admin |
+| PUT | `/admin/users/{user}` | `admin.users.update` | Admin |
+| DELETE | `/admin/users/{user}` | `admin.users.destroy` | Admin |
 | GET | `/profile` | `profile.edit` | Autenticado |
 | PATCH | `/profile` | `profile.update` | Autenticado |
 

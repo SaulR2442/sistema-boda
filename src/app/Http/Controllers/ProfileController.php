@@ -9,7 +9,7 @@
  * (password.update), que exige la clave actual.
  *
  * Se elimino la accion destroy(): en este sistema las cuentas las administra
- * el admin desde /admin/usuarios, y borrar una cuenta desde el perfil dejaria
+ * el admin desde /admin/users, y borrar una cuenta desde el perfil dejaria
  * la boda huerfana o eliminaria datos sin control. Si el correo cambia, se
  * marca como no verificado, igual que en el flujo original.
  */

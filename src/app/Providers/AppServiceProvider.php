@@ -40,7 +40,7 @@ class AppServiceProvider extends ServiceProvider
         // funciona igual en rutas, controladores y vistas Blade.
         Gate::policy(Boda::class, BodaPolicy::class);
 
-        // Habilita el panel /admin/usuarios solo para administradores.
+        // Habilita el panel /admin/users solo para administradores.
         Gate::define('manage-users', fn (User $user) => $user->isAdmin());
     }
 }

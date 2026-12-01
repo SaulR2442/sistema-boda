@@ -23,7 +23,7 @@ ignorada por Git; el resumen tecnico consolidado vive en
 - El usuario duenio puede editar su boda; el administrador puede editar
   cualquiera.
 - El administrador crea y elimina bodas.
-- Panel `/admin/usuarios`: listar, buscar, filtrar por rol, crear, editar y
+- Panel `/admin/users`: listar, buscar, filtrar por rol, crear, editar y
   eliminar cuentas.
 - El administrador no puede eliminarse a si mismo ni quitarse su rol.
 - Al eliminar un usuario, su boda se elimina en cascada.
@@ -168,7 +168,7 @@ Abre <http://127.0.0.1:8000>.
 | Editar cualquier boda | Si | No |
 | Editar su propia boda | Si | Si |
 | Eliminar bodas | Si | No |
-| Ver y administrar `/admin/usuarios` | Si | No |
+| Ver y administrar `/admin/users` | Si | No |
 | Editar su perfil y contrasena | Si | Si |
 
 La regla se aplica en tres capas: middleware `can` en las rutas,
@@ -187,11 +187,11 @@ La regla se aplica en tres capas: middleware `can` en las rutas,
 | GET | `/bodas/{boda}/edit` | Admin o duenio |
 | PUT | `/bodas/{boda}` | Admin o duenio |
 | DELETE | `/bodas/{boda}` | Solo admin |
-| GET | `/admin/usuarios` | Solo admin |
-| GET | `/admin/usuarios/create` | Solo admin |
-| GET | `/admin/usuarios/{user}/edit` | Solo admin |
-| PUT | `/admin/usuarios/{user}` | Solo admin |
-| DELETE | `/admin/usuarios/{user}` | Solo admin |
+| GET | `/admin/users` | Solo admin |
+| GET | `/admin/users/create` | Solo admin |
+| GET | `/admin/users/{user}/edit` | Solo admin |
+| PUT | `/admin/users/{user}` | Solo admin |
+| DELETE | `/admin/users/{user}` | Solo admin |
 | GET | `/profile` | Autenticado |
 | PATCH | `/profile` | Autenticado |
 
