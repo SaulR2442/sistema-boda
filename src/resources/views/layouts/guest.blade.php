@@ -1,3 +1,14 @@
+{{--
+    Layout para visitantes (login y recuperacion de contrasena).
+
+    Es independiente del layout principal porque quien todavia no tiene sesion
+    no debe ver la navegacion interna del sistema. Breeze lo usa a traves del
+    componente <x-guest-layout>.
+
+    Solo contiene el contenedor centrado, la hoja de estilos compilada con
+    Vite y los mensajes de estado. Cualquier vista hija inyecta su formulario
+    mediante el slot.
+--}}
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
     <head>
