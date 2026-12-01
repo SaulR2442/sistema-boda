@@ -14,6 +14,7 @@
  * complementa el authorize() del controlador y los @can de las vistas.
  */
 
+use App\Http\Controllers\Admin\UserController as AdminUserController;
 use App\Http\Controllers\BodaController;
 use App\Http\Controllers\ProfileController;
 use App\Models\Boda;
@@ -78,6 +79,19 @@ Route::middleware('auth')->group(function () {
     Route::delete('bodas/{boda}', [BodaController::class, 'destroy'])
         ->middleware('can:delete,boda')
         ->name('bodas.destroy');
+
+    /*
+     * Panel de usuarios: solo el administrador. El Gate manage-users se
+     * evalua antes de entrar a cualquier ruta del grupo, y el controlador lo
+     * vuelve a comprobar con authorize().
+     */
+    Route::middleware('can:manage-users')
+        ->prefix('admin')
+        ->name('admin.')
+        ->group(function () {
+            Route::resource('users', AdminUserController::class)
+                ->parameters(['users' => 'user']);
+        });
 
     /*
      * Perfil del usuario: datos personales y cambio de contrasena.

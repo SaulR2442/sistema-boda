@@ -8,13 +8,15 @@
  * BodaPolicy por convencion de nombres, se declara de forma explicita para
  * que la relacion modelo-policy quede visible y no dependa de magia.
  *
- * En la fase de administracion de usuarios se agregara el Gate
- * "manage-users", que restringe ese panel al rol admin.
+ * Tambien se define el Gate "manage-users", que restringe todo el panel de
+ * cuentas al rol admin. Se usa en rutas, controlador y navegacion para que la
+ * proteccion no dependa de ocultar un enlace.
  */
 
 namespace App\Providers;
 
 use App\Models\Boda;
+use App\Models\User;
 use App\Policies\BodaPolicy;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\ServiceProvider;
@@ -37,5 +39,8 @@ class AppServiceProvider extends ServiceProvider
         // Une el modelo Boda con su Policy. A partir de aqui $user->can()
         // funciona igual en rutas, controladores y vistas Blade.
         Gate::policy(Boda::class, BodaPolicy::class);
+
+        // Habilita el panel /admin/usuarios solo para administradores.
+        Gate::define('manage-users', fn (User $user) => $user->isAdmin());
     }
 }

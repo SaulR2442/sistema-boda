@@ -27,6 +27,13 @@
                     <x-nav-link :href="route('bodas.index')" :active="request()->routeIs('bodas.*')">
                         {{ __('Bodas') }}
                     </x-nav-link>
+
+                    {{-- Solo el administrador ve el acceso al panel de cuentas. --}}
+                    @can('manage-users')
+                        <x-nav-link :href="route('admin.users.index')" :active="request()->routeIs('admin.users.*')">
+                            {{ __('Usuarios') }}
+                        </x-nav-link>
+                    @endcan
                 </div>
             </div>
 
@@ -82,6 +89,13 @@
             <x-responsive-nav-link :href="route('bodas.index')" :active="request()->routeIs('bodas.*')">
                 {{ __('Bodas') }}
             </x-responsive-nav-link>
+
+            {{-- Version movil del acceso administrativo. --}}
+            @can('manage-users')
+                <x-responsive-nav-link :href="route('admin.users.index')" :active="request()->routeIs('admin.users.*')">
+                    {{ __('Usuarios') }}
+                </x-responsive-nav-link>
+            @endcan
         </div>
 
         <!-- Responsive Settings Options -->
