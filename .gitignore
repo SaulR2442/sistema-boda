@@ -1,3 +1,12 @@
+# Reglas de exclusion del repositorio del Sistema Boda.
+#
+# La carpeta documentos/ contiene los PDF del curso y se mantiene solo en local:
+# no forma parte del codigo del sistema ni debe publicarse. Los PDF se resumen
+# en docs/recopilacion-semanas-1-7.md, que si se versiona.
+#
+# El resto de reglas protege dependencias (vendor, node_modules), entornos
+# (.env), compilados y archivos temporales de Laravel, PHP y los editores.
+
 # Created by https://www.toptal.com/developers/gitignore/api/linux,windows,macos,laravel,phpunit
 # Edit at https://www.toptal.com/developers/gitignore?templates=linux,windows,macos,laravel,phpunit
 

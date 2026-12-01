@@ -70,6 +70,22 @@ class BodaAuthorizationTest extends TestCase
             ->assertSee('Maria & Jose');
     }
 
+    public function test_authenticated_user_can_see_wedding_detail(): void
+    {
+        $duenio = User::factory()->create(['role' => 'user']);
+        $visitante = User::factory()->create(['role' => 'user']);
+        $boda = Boda::factory()->create([
+            'user_id' => $duenio->id,
+            'nombre_pareja' => 'Ana & Luis',
+        ]);
+
+        $this->actingAs($visitante)
+            ->get(route('bodas.show', $boda))
+            ->assertOk()
+            ->assertSee('Ana & Luis')
+            ->assertSee($duenio->email);
+    }
+
     public function test_owner_can_edit_own_wedding(): void
     {
         $duenio = User::factory()->create(['role' => 'user']);

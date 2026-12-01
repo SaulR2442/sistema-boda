@@ -15,11 +15,12 @@
 
 namespace Database\Factories;
 
+use App\Models\Boda;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
- * @extends Factory<\App\Models\Boda>
+ * @extends Factory<Boda>
  */
 class BodaFactory extends Factory
 {
