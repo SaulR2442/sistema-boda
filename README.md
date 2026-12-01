@@ -212,7 +212,7 @@ cd src
 php artisan test
 ```
 
-Cobertura actual: 36 pruebas y 105 aserciones. Incluyen autenticacion, perfil,
+Cobertura actual: 36 pruebas y 106 aserciones. Incluyen autenticacion, perfil,
 autorizacion de bodas por rol y gestion de usuarios.
 
 Comandos utiles de verificacion:
