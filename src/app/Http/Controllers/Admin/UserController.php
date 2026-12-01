@@ -74,7 +74,7 @@ class UserController extends Controller
 
         // Se pasa un modelo vacio para reutilizar el mismo parcial _form que
         // usa la edicion y detectar el modo con $user->exists.
-        $user = new User();
+        $user = new User;
 
         return view('admin.users.create', [
             'user' => $user,

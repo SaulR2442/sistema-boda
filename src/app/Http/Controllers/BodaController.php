@@ -63,7 +63,7 @@ class BodaController extends Controller
         // es uno a uno y la BD rechazaria un segundo registro.
         $usuarios = User::doesntHave('boda')->orderBy('name')->get();
 
-        $boda = new Boda();
+        $boda = new Boda;
 
         return view('bodas.create', compact('boda', 'usuarios'));
     }
