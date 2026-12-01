@@ -111,19 +111,30 @@ class BodaAuthorizationTest extends TestCase
     {
         $duenio = User::factory()->create(['role' => 'user']);
         $otro = User::factory()->create(['role' => 'user']);
-        $boda = Boda::factory()->create(['user_id' => $duenio->id]);
+        $boda = Boda::factory()->create([
+            'user_id' => $duenio->id,
+            'nombre_pareja' => 'Ana & Luis',
+        ]);
 
         $this->actingAs($otro)
             ->get(route('bodas.edit', $boda))
             ->assertForbidden();
 
         $this->actingAs($otro)
-            ->put(route('bodas.update', $boda), $this->datosBoda())
+            ->put(route('bodas.update', $boda), $this->datosBoda([
+                'nombre_pareja' => 'Intento ajeno',
+            ]))
             ->assertForbidden();
+
+        // La boda conserva el nombre original: el intento no se aplico.
+        $this->assertDatabaseHas('bodas', [
+            'id' => $boda->id,
+            'nombre_pareja' => 'Ana & Luis',
+        ]);
 
         $this->assertDatabaseMissing('bodas', [
             'id' => $boda->id,
-            'nombre_pareja' => 'Ana & Luis',
+            'nombre_pareja' => 'Intento ajeno',
         ]);
     }
 
