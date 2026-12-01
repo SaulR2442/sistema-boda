@@ -1,5 +1,18 @@
 <?php
 
+/**
+ * Pruebas del perfil de usuario.
+ *
+ * Verifican que una persona autenticada pueda ver su perfil y actualizar sus
+ * datos basicos. Se conservan las pruebas que trae Breeze y se eliminan las
+ * relacionadas con borrar la cuenta, porque en este sistema esa accion no
+ * esta disponible para el usuario: la gestion de cuentas corresponde al
+ * administrador.
+ *
+ * Usan RefreshDatabase para trabajar sobre una base de datos limpia en cada
+ * prueba y no depender de los datos sembrados en desarrollo.
+ */
+
 namespace Tests\Feature;
 
 use App\Models\User;
@@ -59,41 +72,5 @@ class ProfileTest extends TestCase
             ->assertRedirect('/profile');
 
         $this->assertNotNull($user->refresh()->email_verified_at);
-    }
-
-    public function test_user_can_delete_their_account(): void
-    {
-        $user = User::factory()->create();
-
-        $response = $this
-            ->actingAs($user)
-            ->delete('/profile', [
-                'password' => 'password',
-            ]);
-
-        $response
-            ->assertSessionHasNoErrors()
-            ->assertRedirect('/');
-
-        $this->assertGuest();
-        $this->assertNull($user->fresh());
-    }
-
-    public function test_correct_password_must_be_provided_to_delete_account(): void
-    {
-        $user = User::factory()->create();
-
-        $response = $this
-            ->actingAs($user)
-            ->from('/profile')
-            ->delete('/profile', [
-                'password' => 'wrong-password',
-            ]);
-
-        $response
-            ->assertSessionHasErrorsIn('userDeletion', 'password')
-            ->assertRedirect('/profile');
-
-        $this->assertNotNull($user->fresh());
     }
 }
