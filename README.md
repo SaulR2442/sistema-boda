@@ -10,9 +10,10 @@ programa ADSO. La carpeta `documentos/` contiene los PDF originales y esta
 ignorada por Git; el resumen tecnico consolidado vive en
 [`docs/recopilacion-semanas-1-7.md`](docs/recopilacion-semanas-1-7.md).
 
-> Estado: implementado y probado en local. **No se ha publicado en GitHub.**
-> El historial se trabaja en `develop`; `main` permanece sin los cambios hasta
-> que el responsable los revise.
+> Estado: version **1.0.0** implementada, probada y publicada en GitHub.
+> Repositorio: <https://github.com/SaulR2442/sistema-boda>
+> La version 2 (rediseno visual) se trabaja en `develop` y permanece local
+> hasta su revision.
 
 ## Funcionalidades
 
@@ -234,8 +235,10 @@ main
       └── feature/05-docs-pruebas
 ```
 
-Cada feature se integro a `develop` con `git merge --no-ff`. **`main` no se
-toco** y no se ejecuto `git push`. Para ver el historial:
+Cada feature se integro a `develop` con `git merge --no-ff`. La version 1.0.0
+se publico en `main` y en GitHub con el tag `v1.0.0`. La version 2 (rediseno
+visual) se trabaja en `develop` y no se publica hasta su revision. Para ver el
+historial:
 
 ```bash
 git log --oneline --graph --all

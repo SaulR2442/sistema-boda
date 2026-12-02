@@ -562,8 +562,9 @@ git status
 El historial se construyo desde `develop` con ramas cortas por funcionalidad:
 `feature/01-base-laravel`, `feature/02-auth-breeze`,
 `feature/03-bodas-policy`, `feature/04-admin-usuarios` y
-`feature/05-docs-pruebas`. Cada una se integro con `git merge --no-ff`. `main`
-no se modifico y no se hizo `git push`; la publicacion queda pendiente de
+`feature/05-docs-pruebas`. Cada una se integro con `git merge --no-ff`. La
+version 1.0.0 se publico en `main` y en GitHub con el tag `v1.0.0`. La version
+2 (rediseno visual) se trabaja en `develop` y permanece local hasta su
 revision.
 
 Cada archivo creado o modificado incluye un encabezado explicativo de dos o
